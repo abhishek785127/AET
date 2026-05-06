@@ -1,0 +1,40 @@
+/*@!Encoding:1252*/
+includes
+{
+  
+}
+
+variables
+{
+  
+}
+
+
+on message BCMMessage
+ {
+  if(this.BCM_Signal==0x01)
+  {
+    @Indicator::Sys_Red=0x01;
+    @Indicator::Sys_Orange=0;
+    @Indicator::Sys_Yellow=0;
+  }
+  else if (this.BCM_Signal==0x02)
+  {
+    @Indicator::Sys_Red=0;
+    @Indicator::Sys_Orange=1;
+    @Indicator::Sys_Yellow=0;
+    
+  }
+  else if(this.BCM_Signal==0x03)
+  {
+  @Indicator::Sys_Red=0;
+    @Indicator::Sys_Orange=0;
+    @Indicator::Sys_Yellow=1;
+  }
+  else
+  {
+    @Indicator::Sys_Red=0;
+    @Indicator::Sys_Orange=0;
+    @Indicator::Sys_Yellow=0;
+  }
+}
